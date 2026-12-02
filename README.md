@@ -51,6 +51,22 @@
 
 ---
 
+##  Featured Projects
+
+### Gin-Login — Layered Go Admin Auth Service
+
+A back-office login / logout service, written to show how I structure a Go service: router → handler → service → repository, wired by a container with manual constructor DI, and separate DTO / BO / PO models. Originally built on Fiber + squirrel, then refactored step by step to Gin + GORM. A personal project, not a production system.
+
+| Category | Details |
+|---|---|
+| Stack | Go · Gin · GORM · MySQL 8 · Docker |
+| Design | Passwords stored as bcrypt hashes; session tokens generated with crypto/rand and stored only as SHA-256 hashes (UNIQUE key); unknown account and wrong password take the same time via a dummy bcrypt compare; token delivered in an HttpOnly, SameSite=Lax cookie |
+| Operations | Schema created by a separate `cmd/migrate` (GORM tags are the single source of truth, the service runs no DDL); CORS allow-list with no wildcard; request log with trace id; graceful shutdown |
+| Process | Refactored in small, independent commits: middleware and database layer first, then repository, service, handler, and finally router and main |
+| Quality | 49 test functions covering unit and MySQL integration tests |
+| Note | Depends on my private gokit module, so it can be read but not built from outside |
+| Repository | [GitHub →](https://github.com/AlexChang1999/Gin-Login) |
+
 ### 📡 Lucky Star Notify Go — Hand-Rolled STOMP 1.2 Server
 
 The methodology proof for the rewrite above: the first service ported to Go, with **no
