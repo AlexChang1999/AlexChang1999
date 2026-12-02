@@ -51,21 +51,6 @@
 
 ---
 
-## 🚀 Featured Projects
-
-### 🐟 fish-room-go — Layered Go Admin API (Reference Implementation)
-
-A back-office API for fish-game room settings, written to show how I structure a Go service: router → handler → service → repository, manual constructor DI, and separate DTO / BO / PO models. A personal project, not a production system.
-
-| Category | Details |
-|---|---|
-| Stack | **Go** · Fiber v3 · MySQL 8 · squirrel + `database/sql` (no ORM) · Docker |
-| Design | Activity-period overlap checked under `FOR UPDATE`; a UNIQUE key guarantees one default site; `close` is idempotent; all SQL parameterized |
-| Concurrency | Bet records are written in batches through a buffered channel; when the queue is full, `Push` times out after 3 s and the handler returns **503** |
-| Quality | 65 tests; CI runs `gofmt`, `go vet` and `go test -race` |
-| Note | Depends on my private `gokit` module, so it can be read but not built from outside |
-| Repository | [GitHub →](https://github.com/AlexChang1999/Golang-Interview) |
-
 ### 📡 Lucky Star Notify Go — Hand-Rolled STOMP 1.2 Server
 
 The methodology proof for the rewrite above: the first service ported to Go, with **no
